@@ -1,10 +1,12 @@
 <?php
 /**
- * Plugin Name: Docs Documentation Plugin
+ * Plugin Name: Simple Documentation
  * Description: A beautiful documentation plugin with custom post type, categories, and a clean two-panel layout.
  * Version: 2.0.0
- * Author: Your Name
- * Text Domain: docs-plugin
+ * Author: Ashraful Islam
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: simple-documentation
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -20,17 +22,17 @@ function docs_register_post_type() {
     // Post Type: Docs
     register_post_type( 'docs', [
         'labels' => [
-            'name'               => __( 'Docs', 'docs-plugin' ),
-            'singular_name'      => __( 'Doc', 'docs-plugin' ),
-            'add_new'            => __( 'Add New Doc', 'docs-plugin' ),
-            'add_new_item'       => __( 'Add New Doc', 'docs-plugin' ),
-            'edit_item'          => __( 'Edit Doc', 'docs-plugin' ),
-            'new_item'           => __( 'New Doc', 'docs-plugin' ),
-            'view_item'          => __( 'View Doc', 'docs-plugin' ),
-            'search_items'       => __( 'Search Docs', 'docs-plugin' ),
-            'not_found'          => __( 'No docs found', 'docs-plugin' ),
-            'not_found_in_trash' => __( 'No docs found in Trash', 'docs-plugin' ),
-            'menu_name'          => __( 'Documentation', 'docs-plugin' ),
+            'name'               => __( 'Docs', 'simple-documentation' ),
+            'singular_name'      => __( 'Doc', 'simple-documentation' ),
+            'add_new'            => __( 'Add New Doc', 'simple-documentation' ),
+            'add_new_item'       => __( 'Add New Doc', 'simple-documentation' ),
+            'edit_item'          => __( 'Edit Doc', 'simple-documentation' ),
+            'new_item'           => __( 'New Doc', 'simple-documentation' ),
+            'view_item'          => __( 'View Doc', 'simple-documentation' ),
+            'search_items'       => __( 'Search Docs', 'simple-documentation' ),
+            'not_found'          => __( 'No docs found', 'simple-documentation' ),
+            'not_found_in_trash' => __( 'No docs found in Trash', 'simple-documentation' ),
+            'menu_name'          => __( 'Documentation', 'simple-documentation' ),
         ],
         'public'            => true,
         'has_archive'       => true,
@@ -45,17 +47,17 @@ function docs_register_post_type() {
     // Taxonomy: Doc Category
     register_taxonomy( 'doc_category', 'docs', [
         'labels' => [
-            'name'              => __( 'Doc Categories', 'docs-plugin' ),
-            'singular_name'     => __( 'Doc Category', 'docs-plugin' ),
-            'search_items'      => __( 'Search Categories', 'docs-plugin' ),
-            'all_items'         => __( 'All Categories', 'docs-plugin' ),
-            'parent_item'       => __( 'Parent Category', 'docs-plugin' ),
-            'parent_item_colon' => __( 'Parent Category:', 'docs-plugin' ),
-            'edit_item'         => __( 'Edit Category', 'docs-plugin' ),
-            'update_item'       => __( 'Update Category', 'docs-plugin' ),
-            'add_new_item'      => __( 'Add New Category', 'docs-plugin' ),
-            'new_item_name'     => __( 'New Category Name', 'docs-plugin' ),
-            'menu_name'         => __( 'Categories', 'docs-plugin' ),
+            'name'              => __( 'Doc Categories', 'simple-documentation' ),
+            'singular_name'     => __( 'Doc Category', 'simple-documentation' ),
+            'search_items'      => __( 'Search Categories', 'simple-documentation' ),
+            'all_items'         => __( 'All Categories', 'simple-documentation' ),
+            'parent_item'       => __( 'Parent Category', 'simple-documentation' ),
+            'parent_item_colon' => __( 'Parent Category:', 'simple-documentation' ),
+            'edit_item'         => __( 'Edit Category', 'simple-documentation' ),
+            'update_item'       => __( 'Update Category', 'simple-documentation' ),
+            'add_new_item'      => __( 'Add New Category', 'simple-documentation' ),
+            'new_item_name'     => __( 'New Category Name', 'simple-documentation' ),
+            'menu_name'         => __( 'Categories', 'simple-documentation' ),
         ],
         'hierarchical'      => true,
         'show_in_menu'      => true,
@@ -73,9 +75,9 @@ function docs_flush_rewrite() {
     flush_rewrite_rules();
 }
 
-// ─── Shortcode [docs_page] ────────────────────────────────────────────────────
+// ─── Shortcode [simple_documentation] ────────────────────────────────────────────────────
 
-add_shortcode( 'docs_page', 'docs_render_page' );
+add_shortcode( 'simple_documentation', 'docs_render_page' );
 function docs_render_page( $atts ) {
     ob_start();
     include DOCS_PLUGIN_DIR . 'templates/docs-page.php';
@@ -87,20 +89,20 @@ function docs_render_page( $atts ) {
 add_action( 'wp_enqueue_scripts', 'docs_enqueue_assets' );
 function docs_enqueue_assets() {
     wp_enqueue_style(
-        'docs-plugin-style',
+        'simple-documentation-style',
         DOCS_PLUGIN_URL . 'assets/css/docs.css',
         [],
         '1.0.0'
     );
     wp_enqueue_script(
-        'docs-plugin-script',
+        'simple-documentation-script',
         DOCS_PLUGIN_URL . 'assets/js/docs.js',
         [ 'jquery' ],
         '1.0.0',
         true
     );
-    wp_localize_script( 'docs-plugin-script', 'DocsPlugin', [
-        'ajax_url' => admin_url( 'admin-ajax.php' ),
+    wp_localize_script( 'simple-documentation-script', 'DocsPlugin', [
+        'ajax_url' => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
         'nonce'    => wp_create_nonce( 'docs_nonce' ),
     ] );
 }
@@ -111,14 +113,18 @@ add_action( 'wp_ajax_docs_load_post',        'docs_ajax_load_post' );
 add_action( 'wp_ajax_nopriv_docs_load_post', 'docs_ajax_load_post' );
 function docs_ajax_load_post() {
     check_ajax_referer( 'docs_nonce', 'nonce' );
-    $post_id = intval( $_POST['post_id'] );
+    if ( ! isset( $_POST['post_id'] ) ) {
+        wp_send_json_error( esc_html__( 'Missing post ID', 'simple-documentation' ) );
+    }
+    $post_id = absint( wp_unslash( $_POST['post_id'] ) );
     $post    = get_post( $post_id );
     if ( ! $post || $post->post_type !== 'docs' ) {
-        wp_send_json_error( 'Invalid post' );
+        wp_send_json_error( esc_html__( 'Invalid post', 'simple-documentation' ) );
     }
     setup_postdata( $GLOBALS['post'] = $post );
     wp_send_json_success( [
         'title'   => get_the_title( $post ),
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress filter hook.
         'content' => apply_filters( 'the_content', $post->post_content ),
         'url'     => get_permalink( $post ),
     ] );
@@ -131,7 +137,10 @@ add_action( 'wp_ajax_docs_search',        'docs_ajax_search' );
 add_action( 'wp_ajax_nopriv_docs_search', 'docs_ajax_search' );
 function docs_ajax_search() {
     check_ajax_referer( 'docs_nonce', 'nonce' );
-    $keyword = sanitize_text_field( $_POST['keyword'] );
+    $keyword = '';
+    if ( isset( $_POST['keyword'] ) ) {
+        $keyword = sanitize_text_field( wp_unslash( $_POST['keyword'] ) );
+    }
     $query   = new WP_Query( [
         's'              => $keyword,
         'post_type'      => 'docs',
@@ -158,7 +167,7 @@ add_action( 'add_meta_boxes', 'docs_add_order_meta_box' );
 function docs_add_order_meta_box() {
     add_meta_box(
         'docs_order',
-        __( 'Doc Order', 'docs-plugin' ),
+        __( 'Doc Order', 'simple-documentation' ),
         'docs_order_meta_box_html',
         'docs',
         'side',
@@ -168,15 +177,17 @@ function docs_add_order_meta_box() {
 function docs_order_meta_box_html( $post ) {
     $order = get_post_meta( $post->ID, '_docs_order', true );
     wp_nonce_field( 'docs_order_nonce', 'docs_order_nonce_field' );
-    echo '<label for="docs_order">' . __( 'Order (lower = first)', 'docs-plugin' ) . '</label>';
+    echo '<label for="docs_order">' . esc_html__( 'Order (lower = first)', 'simple-documentation' ) . '</label>';
     echo '<input type="number" id="docs_order" name="docs_order" value="' . esc_attr( $order ?: 0 ) . '" style="width:100%;margin-top:5px">';
 }
 add_action( 'save_post_docs', 'docs_save_order_meta' );
 function docs_save_order_meta( $post_id ) {
     if ( ! isset( $_POST['docs_order_nonce_field'] ) ) return;
-    if ( ! wp_verify_nonce( $_POST['docs_order_nonce_field'], 'docs_order_nonce' ) ) return;
+    $docs_order_nonce = sanitize_text_field( wp_unslash( $_POST['docs_order_nonce_field'] ) );
+    if ( ! wp_verify_nonce( $docs_order_nonce, 'docs_order_nonce' ) ) return;
     if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
-    update_post_meta( $post_id, '_docs_order', intval( $_POST['docs_order'] ) );
+    $docs_order = isset( $_POST['docs_order'] ) ? absint( wp_unslash( $_POST['docs_order'] ) ) : 0;
+    update_post_meta( $post_id, '_docs_order', $docs_order );
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -189,8 +200,8 @@ add_action( 'admin_menu', 'docs_admin_menu' );
 function docs_admin_menu() {
     add_submenu_page(
         'edit.php?post_type=docs',
-        __( 'Docs Dashboard', 'docs-plugin' ),
-        __( '📋 Dashboard', 'docs-plugin' ),
+        __( 'Docs Dashboard', 'simple-documentation' ),
+        __( '📋 Dashboard', 'simple-documentation' ),
         'edit_posts',
         'docs-dashboard',
         'docs_dashboard_page'
@@ -225,7 +236,7 @@ function docs_admin_assets( $hook ) {
     wp_enqueue_media();
 
     wp_localize_script( 'docs-dashboard-script', 'DocsDash', [
-        'ajax_url' => admin_url( 'admin-ajax.php' ),
+        'ajax_url' => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
         'nonce'    => wp_create_nonce( 'docs_dash_nonce' ),
     ] );
 }
@@ -234,7 +245,7 @@ function docs_admin_assets( $hook ) {
 
 function docs_dashboard_page() {
     if ( ! current_user_can( 'edit_posts' ) ) {
-        wp_die( __( 'You do not have permission to view this page.', 'docs-plugin' ) );
+        wp_die( esc_html__( 'You do not have permission to view this page.', 'simple-documentation' ) );
     }
     include DOCS_PLUGIN_DIR . 'templates/dashboard.php';
 }
@@ -272,8 +283,11 @@ function docs_dash_create_category() {
     check_ajax_referer( 'docs_dash_nonce', 'nonce' );
     if ( ! current_user_can( 'manage_categories' ) ) wp_send_json_error( 'Permission denied' );
 
-    $name = sanitize_text_field( $_POST['name'] );
-    if ( empty( $name ) ) wp_send_json_error( 'Category name is required' );
+    if ( ! isset( $_POST['name'] ) ) {
+        wp_send_json_error( esc_html__( 'Category name is required', 'simple-documentation' ) );
+    }
+    $name = sanitize_text_field( wp_unslash( $_POST['name'] ) );
+    if ( empty( $name ) ) wp_send_json_error( esc_html__( 'Category name is required', 'simple-documentation' ) );
 
     $result = wp_insert_term( $name, 'doc_category' );
     if ( is_wp_error( $result ) ) wp_send_json_error( $result->get_error_message() );
@@ -294,7 +308,10 @@ function docs_dash_delete_category() {
     check_ajax_referer( 'docs_dash_nonce', 'nonce' );
     if ( ! current_user_can( 'manage_categories' ) ) wp_send_json_error( 'Permission denied' );
 
-    $term_id = intval( $_POST['term_id'] );
+    if ( ! isset( $_POST['term_id'] ) ) {
+        wp_send_json_error( esc_html__( 'Missing category ID', 'simple-documentation' ) );
+    }
+    $term_id = absint( wp_unslash( $_POST['term_id'] ) );
     $result  = wp_delete_term( $term_id, 'doc_category' );
     if ( is_wp_error( $result ) ) wp_send_json_error( $result->get_error_message() );
     wp_send_json_success();
@@ -307,9 +324,12 @@ function docs_dash_rename_category() {
     check_ajax_referer( 'docs_dash_nonce', 'nonce' );
     if ( ! current_user_can( 'manage_categories' ) ) wp_send_json_error( 'Permission denied' );
 
-    $term_id = intval( $_POST['term_id'] );
-    $name    = sanitize_text_field( $_POST['name'] );
-    if ( empty( $name ) ) wp_send_json_error( 'Name is required' );
+    if ( ! isset( $_POST['term_id'], $_POST['name'] ) ) {
+        wp_send_json_error( esc_html__( 'Invalid category data', 'simple-documentation' ) );
+    }
+    $term_id = absint( wp_unslash( $_POST['term_id'] ) );
+    $name    = sanitize_text_field( wp_unslash( $_POST['name'] ) );
+    if ( empty( $name ) ) wp_send_json_error( esc_html__( 'Name is required', 'simple-documentation' ) );
 
     $result = wp_update_term( $term_id, 'doc_category', [ 'name' => $name ] );
     if ( is_wp_error( $result ) ) wp_send_json_error( $result->get_error_message() );
@@ -323,17 +343,19 @@ function docs_dash_get_docs() {
     check_ajax_referer( 'docs_dash_nonce', 'nonce' );
     if ( ! current_user_can( 'edit_posts' ) ) wp_send_json_error( 'Permission denied' );
 
-    $cat_id = intval( $_POST['cat_id'] );
+    $cat_id = isset( $_POST['cat_id'] ) ? absint( wp_unslash( $_POST['cat_id'] ) ) : 0;
     $args   = [
         'post_type'      => 'docs',
         'posts_per_page' => -1,
         'post_status'    => [ 'publish', 'draft' ],
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Needed for custom manual ordering.
         'meta_key'       => '_docs_order',
         'orderby'        => 'meta_value_num',
         'order'          => 'ASC',
     ];
 
     if ( $cat_id > 0 ) {
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Required category filtering for docs.
         $args['tax_query'] = [ [
             'taxonomy' => 'doc_category',
             'field'    => 'term_id',
@@ -365,13 +387,13 @@ function docs_dash_create_doc() {
     check_ajax_referer( 'docs_dash_nonce', 'nonce' );
     if ( ! current_user_can( 'edit_posts' ) ) wp_send_json_error( 'Permission denied' );
 
-    $title   = sanitize_text_field( $_POST['title'] );
-    $content = wp_kses_post( $_POST['content'] );
-    $cat_id  = intval( $_POST['cat_id'] );
-    $status  = ( $_POST['status'] === 'draft' ) ? 'draft' : 'publish';
-    $order   = intval( $_POST['order'] );
+    $title   = isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : '';
+    $content = isset( $_POST['content'] ) ? wp_kses_post( wp_unslash( $_POST['content'] ) ) : '';
+    $cat_id  = isset( $_POST['cat_id'] ) ? absint( wp_unslash( $_POST['cat_id'] ) ) : 0;
+    $status  = ( isset( $_POST['status'] ) && 'draft' === sanitize_key( wp_unslash( $_POST['status'] ) ) ) ? 'draft' : 'publish';
+    $order   = isset( $_POST['order'] ) ? absint( wp_unslash( $_POST['order'] ) ) : 0;
 
-    if ( empty( $title ) ) wp_send_json_error( 'Title is required' );
+    if ( empty( $title ) ) wp_send_json_error( esc_html__( 'Title is required', 'simple-documentation' ) );
 
     $post_id = wp_insert_post( [
         'post_title'   => $title,
@@ -406,12 +428,12 @@ function docs_dash_update_doc() {
     check_ajax_referer( 'docs_dash_nonce', 'nonce' );
     if ( ! current_user_can( 'edit_posts' ) ) wp_send_json_error( 'Permission denied' );
 
-    $post_id = intval( $_POST['post_id'] );
-    $title   = sanitize_text_field( $_POST['title'] );
-    $content = wp_kses_post( $_POST['content'] );
-    $cat_id  = intval( $_POST['cat_id'] );
-    $status  = ( $_POST['status'] === 'draft' ) ? 'draft' : 'publish';
-    $order   = intval( $_POST['order'] );
+    $post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
+    $title   = isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : '';
+    $content = isset( $_POST['content'] ) ? wp_kses_post( wp_unslash( $_POST['content'] ) ) : '';
+    $cat_id  = isset( $_POST['cat_id'] ) ? absint( wp_unslash( $_POST['cat_id'] ) ) : 0;
+    $status  = ( isset( $_POST['status'] ) && 'draft' === sanitize_key( wp_unslash( $_POST['status'] ) ) ) ? 'draft' : 'publish';
+    $order   = isset( $_POST['order'] ) ? absint( wp_unslash( $_POST['order'] ) ) : 0;
 
     if ( ! $post_id || empty( $title ) ) wp_send_json_error( 'Invalid data' );
 
@@ -439,7 +461,10 @@ function docs_dash_delete_doc() {
     check_ajax_referer( 'docs_dash_nonce', 'nonce' );
     if ( ! current_user_can( 'delete_posts' ) ) wp_send_json_error( 'Permission denied' );
 
-    $post_id = intval( $_POST['post_id'] );
+    if ( ! isset( $_POST['post_id'] ) ) {
+        wp_send_json_error( esc_html__( 'Missing post ID', 'simple-documentation' ) );
+    }
+    $post_id = absint( wp_unslash( $_POST['post_id'] ) );
     $result  = wp_delete_post( $post_id, true ); // true = bypass trash
     if ( ! $result ) wp_send_json_error( 'Could not delete doc' );
     wp_send_json_success();
@@ -452,11 +477,15 @@ function docs_dash_save_order() {
     check_ajax_referer( 'docs_dash_nonce', 'nonce' );
     if ( ! current_user_can( 'edit_posts' ) ) wp_send_json_error( 'Permission denied' );
 
-    $order = $_POST['order']; // array of post IDs in new order
-    if ( ! is_array( $order ) ) wp_send_json_error( 'Invalid order data' );
+    $order = [];
+    if ( isset( $_POST['order'] ) && is_array( $_POST['order'] ) ) {
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Array values are sanitized with absint.
+        $order = array_map( 'absint', wp_unslash( $_POST['order'] ) );
+    }
+    if ( empty( $order ) ) wp_send_json_error( 'Invalid order data' );
 
     foreach ( $order as $index => $post_id ) {
-        update_post_meta( intval( $post_id ), '_docs_order', $index );
+        update_post_meta( absint( $post_id ), '_docs_order', absint( $index ) );
     }
     wp_send_json_success();
 }
@@ -481,11 +510,13 @@ function docs_get_grouped() {
             'post_type'      => 'docs',
             'posts_per_page' => -1,
             'post_status'    => 'publish',
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Required to fetch docs per category.
             'tax_query'      => [ [
                 'taxonomy' => 'doc_category',
                 'field'    => 'term_id',
                 'terms'    => $cat->term_id,
             ] ],
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Needed for custom manual ordering.
             'meta_key'       => '_docs_order',
             'orderby'        => 'meta_value_num',
             'order'          => 'ASC',

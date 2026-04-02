@@ -1,10 +1,10 @@
-# Docs Documentation Plugin
+# Simple Documentation
 
 A clean, two-panel documentation plugin for WordPress that matches the screenshot layout.
 
 ## Installation
 
-1. Upload the `docs-plugin` folder to `/wp-content/plugins/`
+1. Upload the `simple-documentation` folder to `/wp-content/plugins/`
 2. Activate the plugin from **WordPress Admin → Plugins**
 3. Flush permalinks: go to **Settings → Permalinks** and click **Save Changes**
 
@@ -32,7 +32,7 @@ Go to **Documentation → Add New Doc** and:
 Create a new WordPress **Page** and add this shortcode to the content:
 
 ```
-[docs_page]
+[simple_documentation]
 ```
 
 That's it! The page will show your full documentation layout.
@@ -49,31 +49,14 @@ That's it! The page will show your full documentation layout.
 - **Doc Ordering**: Set a custom order for docs within each category via the meta box
 - **Browser History**: Back/forward buttons work correctly
 - **Responsive**: Stacks vertically on mobile screens
-- **Shortcode**: `[docs_page]` — place anywhere
+- **Shortcode**: `[simple_documentation]` — place anywhere
 
 ---
-
-## Plugin Structure
-
-```
-docs-plugin/
-├── docs-plugin.php          # Main plugin file
-├── templates/
-│   └── docs-page.php        # Shortcode template
-├── assets/
-│   ├── css/
-│   │   └── docs.css         # All styles
-│   └── js/
-│       └── docs.js          # AJAX, accordion, search
-└── README.md
-```
 
 ---
 
 ## Customization
 
-### Colors
-All colors use CSS custom properties on `.docs-plugin-wrap`. You can override them in your theme's CSS:
 
 ```css
 .docs-plugin-wrap {

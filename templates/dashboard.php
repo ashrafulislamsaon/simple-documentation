@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-$categories = get_terms( [
+$docs_categories = get_terms( [
     'taxonomy'   => 'doc_category',
     'hide_empty' => false,
     'orderby'    => 'name',
@@ -57,12 +57,12 @@ $categories = get_terms( [
 
             <!-- Category list -->
             <ul class="docs-cat-list" id="cat-list">
-                <li class="docs-cat-item <?php echo empty($categories) ? '' : 'is-active'; ?>" data-cat-id="0">
+                <li class="docs-cat-item <?php echo empty( $docs_categories ) ? '' : 'is-active'; ?>" data-cat-id="0">
                     <span class="docs-cat-name">All Docs</span>
                     <span class="docs-cat-count" id="all-docs-count">—</span>
                 </li>
-                <?php if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) : ?>
-                    <?php foreach ( $categories as $cat ) : ?>
+                <?php if ( ! empty( $docs_categories ) && ! is_wp_error( $docs_categories ) ) : ?>
+                    <?php foreach ( $docs_categories as $cat ) : ?>
                         <li class="docs-cat-item" data-cat-id="<?php echo esc_attr( $cat->term_id ); ?>">
                             <span class="docs-cat-name" data-term-id="<?php echo esc_attr( $cat->term_id ); ?>"><?php echo esc_html( $cat->name ); ?></span>
                             <div class="docs-cat-meta">
@@ -143,8 +143,8 @@ $categories = get_terms( [
                         <label class="docs-label" for="modal-category">Category</label>
                         <select id="modal-category" class="docs-select">
                             <option value="0">— Uncategorized —</option>
-                            <?php if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) : ?>
-                                <?php foreach ( $categories as $cat ) : ?>
+                            <?php if ( ! empty( $docs_categories ) && ! is_wp_error( $docs_categories ) ) : ?>
+                                <?php foreach ( $docs_categories as $cat ) : ?>
                                     <option value="<?php echo esc_attr( $cat->term_id ); ?>"><?php echo esc_html( $cat->name ); ?></option>
                                 <?php endforeach; ?>
                             <?php endif; ?>

@@ -1,23 +1,28 @@
 <?php
 /**
  * Template: Docs Page
- * Used by [docs_page] shortcode
+ * Used by [simple_documentation] shortcode
  */
 
-$grouped = docs_get_grouped();
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+$docs_grouped = docs_get_grouped();
 
 // Determine which post to show on page load
-$initial_post_id = 0;
-$initial_title   = '';
-$initial_content = '';
+$docs_initial_post_id = 0;
+$docs_initial_title   = '';
+$docs_initial_content = '';
 
-if ( ! empty( $grouped ) ) {
-    foreach ( $grouped as $group ) {
-        if ( ! empty( $group['posts'] ) ) {
-            $first             = $group['posts'][0];
-            $initial_post_id   = $first->ID;
-            $initial_title     = get_the_title( $first );
-            $initial_content   = apply_filters( 'the_content', $first->post_content );
+if ( ! empty( $docs_grouped ) ) {
+    foreach ( $docs_grouped as $docs_group ) {
+        if ( ! empty( $docs_group['posts'] ) ) {
+            $docs_first             = $docs_group['posts'][0];
+            $docs_initial_post_id   = $docs_first->ID;
+            $docs_initial_title     = get_the_title( $docs_first );
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress filter hook.
+            $docs_initial_content   = apply_filters( 'the_content', $docs_first->post_content );
             break;
         }
     }
@@ -47,34 +52,34 @@ if ( ! empty( $grouped ) ) {
 
         <!-- Accordion Menu -->
         <nav class="docs-nav" id="docs-nav">
-            <?php if ( ! empty( $grouped ) ) : ?>
-                <?php foreach ( $grouped as $index => $group ) : ?>
+            <?php if ( ! empty( $docs_grouped ) ) : ?>
+                <?php foreach ( $docs_grouped as $docs_index => $docs_group ) : ?>
                     <?php
-                    $cat        = $group['category'];
-                    $posts      = $group['posts'];
-                    $is_open    = ( $index === 0 ); // First category open by default
+                    $docs_cat     = $docs_group['category'];
+                    $docs_posts   = $docs_group['posts'];
+                    $docs_is_open = ( 0 === $docs_index ); // First category open by default
                     // Check if initial post is in this group
-                    foreach ( $posts as $p ) {
-                        if ( $p->ID === $initial_post_id ) { $is_open = true; break; }
+                    foreach ( $docs_posts as $docs_post_item ) {
+                        if ( $docs_post_item->ID === $docs_initial_post_id ) { $docs_is_open = true; break; }
                     }
                     ?>
-                    <div class="docs-nav-group <?php echo $is_open ? 'is-open' : ''; ?>" data-group="<?php echo esc_attr( $cat->term_id ); ?>">
+                    <div class="docs-nav-group <?php echo esc_attr( $docs_is_open ? 'is-open' : '' ); ?>" data-group="<?php echo esc_attr( $docs_cat->term_id ); ?>">
                         <button class="docs-nav-group-title" type="button">
-                            <span><?php echo esc_html( $cat->name ); ?></span>
+                            <span><?php echo esc_html( $docs_cat->name ); ?></span>
                             <svg class="docs-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="6 9 12 15 18 9"/>
                             </svg>
                         </button>
                         <ul class="docs-nav-items">
-                            <?php foreach ( $posts as $post ) : ?>
+                            <?php foreach ( $docs_posts as $docs_post ) : ?>
                                 <li class="docs-nav-item">
                                     <a
-                                        href="<?php echo esc_url( get_permalink( $post->ID ) ); ?>"
-                                        class="docs-nav-link <?php echo ( $post->ID === $initial_post_id ) ? 'is-active' : ''; ?>"
-                                        data-post-id="<?php echo esc_attr( $post->ID ); ?>"
+                                        href="<?php echo esc_url( get_permalink( $docs_post->ID ) ); ?>"
+                                        class="docs-nav-link <?php echo esc_attr( ( $docs_post->ID === $docs_initial_post_id ) ? 'is-active' : '' ); ?>"
+                                        data-post-id="<?php echo esc_attr( $docs_post->ID ); ?>"
                                     >
                                         <span class="docs-nav-dot"></span>
-                                        <?php echo esc_html( get_the_title( $post ) ); ?>
+                                        <?php echo esc_html( get_the_title( $docs_post ) ); ?>
                                     </a>
                                 </li>
                             <?php endforeach; ?>
@@ -82,7 +87,7 @@ if ( ! empty( $grouped ) ) {
                     </div>
                 <?php endforeach; ?>
             <?php else : ?>
-                <p class="docs-empty">No documentation found. <a href="<?php echo admin_url('post-new.php?post_type=docs'); ?>">Add your first doc</a>.</p>
+                <p class="docs-empty">No documentation found. <a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=docs' ) ); ?>">Add your first doc</a>.</p>
             <?php endif; ?>
         </nav>
     </div>
@@ -90,10 +95,10 @@ if ( ! empty( $grouped ) ) {
     <!-- ── Content Panel ─────────────────────────────────── -->
     <div class="docs-content-panel" id="docs-content-panel">
         <div class="docs-content-inner" id="docs-content-inner">
-            <?php if ( $initial_post_id ) : ?>
-                <h1 class="docs-content-title" id="docs-content-title"><?php echo esc_html( $initial_title ); ?></h1>
+            <?php if ( $docs_initial_post_id ) : ?>
+                <h1 class="docs-content-title" id="docs-content-title"><?php echo esc_html( $docs_initial_title ); ?></h1>
                 <div class="docs-content-body" id="docs-content-body">
-                    <?php echo $initial_content; ?>
+                    <?php echo wp_kses_post( $docs_initial_content ); ?>
                 </div>
             <?php else : ?>
                 <div class="docs-content-placeholder">

@@ -1,5 +1,5 @@
 /**
- * Docs Plugin — docs.js
+ * Simple Documentation — docs.js
  */
 (function ($) {
     'use strict';
