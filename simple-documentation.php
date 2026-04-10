@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Simple Documentation
  * Description: A beautiful documentation plugin with custom post type, categories, and a clean two-panel layout.
- * Version: 2.0.0
+ * Version: 1.0.0
  * Author: Ashraful Islam
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -88,17 +88,19 @@ function docs_render_page( $atts ) {
 
 add_action( 'wp_enqueue_scripts', 'docs_enqueue_assets' );
 function docs_enqueue_assets() {
+    $css_version = filemtime( DOCS_PLUGIN_DIR . 'assets/css/simple-docs.css' );
+    $js_version  = filemtime( DOCS_PLUGIN_DIR . 'assets/js/simple-docs.js' );
     wp_enqueue_style(
         'simple-documentation-style',
-        DOCS_PLUGIN_URL . 'assets/css/docs.css',
+        DOCS_PLUGIN_URL . 'assets/css/simple-docs.css',
         [],
-        '1.0.0'
+        $css_version
     );
     wp_enqueue_script(
         'simple-documentation-script',
-        DOCS_PLUGIN_URL . 'assets/js/docs.js',
+        DOCS_PLUGIN_URL . 'assets/js/simple-docs.js',
         [ 'jquery' ],
-        '1.0.0',
+        $js_version,
         true
     );
     wp_localize_script( 'simple-documentation-script', 'DocsPlugin', [

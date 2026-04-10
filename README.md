@@ -1,6 +1,6 @@
 # Simple Documentation
 
-A clean, two-panel documentation plugin for WordPress that matches the screenshot layout.
+A clean, two-panel documentation plugin for WordPress.
 
 ## Installation
 

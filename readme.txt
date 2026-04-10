@@ -14,18 +14,15 @@ Simple Documentation provides a clean, two-panel documentation interface powered
 
 Build and manage product docs inside WordPress using:
 
-* Custom post type: `docs`
-* Custom taxonomy: `doc_category`
 * AJAX sidebar navigation and search
 * Manual doc ordering support
 * Frontend shortcode: `[simple_documentation]`
 
 == Installation ==
 
-1. Upload the plugin folder to `/wp-content/plugins/`.
-2. Activate **Simple Documentation** from the Plugins screen.
-3. Visit **Settings > Permalinks** and click **Save Changes** once.
-4. Add `[simple_documentation]` to a page.
+1.  Go to `Plugins > Add New` screen from your WordPress website dashboard.
+2.  Search for `Simple Documentation`.
+3.  Install and activate the plugin, that's it!
 
 == Frequently Asked Questions ==
 
